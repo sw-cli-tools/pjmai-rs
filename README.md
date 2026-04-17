@@ -579,6 +579,9 @@ Pin custom projects (e.g., Dropbox directories) so they're re-added after `scpj 
 adpj shared-images -f ~/Dropbox/shared/images --pinned
 adpj shared-docs -f ~/Dropbox/shared/docs --pinned
 
+# Non-git directories work too (scpj only finds .git repos)
+adpj home -f ~ --pinned          # chpj home → cd ~
+
 # Or manually create ~/.pjmai/pinned.sh:
 qypj shared-images 2>/dev/null || adpj shared-images -f ~/Dropbox/shared/images
 qypj shared-docs   2>/dev/null || adpj shared-docs   -f ~/Dropbox/shared/docs

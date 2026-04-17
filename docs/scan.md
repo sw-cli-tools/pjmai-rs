@@ -115,6 +115,19 @@ The scan looks for directories containing a `.git` subdirectory and:
 
 3. **Falls back to directory name** if no remote is configured
 
+## Non-Git Projects
+
+`scpj` only discovers directories that contain a `.git` subdirectory. There is no `.pjmai` marker file — creating one will not cause `scpj` to pick up a directory.
+
+To register a non-git directory (e.g., your home directory as a "neutral" landing project, a Dropbox folder, a notes directory), add it directly with `adpj` and use `--pinned` so it survives `scpj --reset`:
+
+```bash
+adpj home -f ~ --pinned              # chpj home → cd ~
+adpj notes -f ~/Documents/notes --pinned
+```
+
+The `--pinned` flag appends the add command to `~/.pjmai/pinned.sh`, which is auto-sourced after every `scpj` (including `scpj --reset`).
+
 ## What Gets Skipped
 
 **By default:**
