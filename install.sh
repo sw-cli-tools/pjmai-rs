@@ -384,9 +384,9 @@ install_completions() {
             pjmai-rs completions zsh > "$comp_dir/_pjmai-rs"
             success "Zsh completions installed to ${comp_dir}/_pjmai-rs"
 
-            # Ensure fpath includes the completions directory
+            # source-pjm.sh initializes compinit when needed. Keep this path for
+            # generated command completions loaded by that initialization.
             if ! grep -q ".zsh/completions" "$RC_FILE" 2>/dev/null; then
-                # Add fpath before compinit
                 local fpath_line='fpath=(~/.zsh/completions $fpath)'
                 echo "$fpath_line" >> "$RC_FILE"
                 info "Added completions directory to fpath"

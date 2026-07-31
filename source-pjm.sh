@@ -184,6 +184,13 @@ _pjm_projects() {
 
 # Shell-specific completion setup
 if [ -n "$ZSH_VERSION" ]; then
+    # compdef is provided by Zsh's completion system, but source-pjm.sh may be
+    # loaded before a user's framework (or in a minimal .zshrc). Initialize it
+    # here when needed so shell integration never depends on source order.
+    if (( ! $+functions[compdef] )); then
+        autoload -Uz compinit && compinit
+    fi
+
     # Zsh matcher for fuzzy project name matching:
     #   m:{[:lower:][:upper:]}={[:upper:][:lower:]}  — case-insensitive
     #   l:|=*       — allow extra characters before the typed text in completions
