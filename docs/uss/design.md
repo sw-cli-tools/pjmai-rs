@@ -100,6 +100,14 @@ _pjm_devctl_hook() {   # $1 = start|chpj|exit
 }
 ```
 
+**Window-title marker (for Xfce Terminal on the Arch/X11 desktops).** Xfce
+Terminal has no API for finding or selecting a tab. So when
+`DEVCTL_AUTO_REGISTER=1`, the integration sets the terminal title with an OSC 2
+escape to `<project> — <task> ⟦dc:<first 8 of PJMAI_SESSION_ID>⟧`, refreshed on
+`chpj`. devctl's X11 adapter matches windows by this marker. iTerm2 on the Macs
+doesn't need it, because it is matched through `ITERM_SESSION_ID`. The marker is
+off unless the opt-in is set, and `PJMAI_TITLE_MARKER=0` disables it.
+
 The hook is called from shell init (start), after a successful exit-2/5 `chpj`
 (chpj), and from the EXIT trap. It runs in a detached subshell, so it never
 blocks the prompt and never fails the command.
@@ -138,11 +146,10 @@ thin forwards to `devctl …`. `chpj` vs `chss`: `chpj` changes *this* shell;
 `chss` takes you to an existing session elsewhere and never `cd`s the current
 shell (T2§5).
 
-## P8 — Emacs
+## P8 — Emacs (owned here)
 
 `pjmai.el` can switch sessions with `completing-read` over
-`devctl --json session list`, guarded by `(executable-find "devctl")`. A
-standalone `devctl.el` may live in sw-dev-control instead. Decide in M9.
+`devctl --json session list`, guarded by `(executable-find "devctl")`. sw-dev-control ships no elisp (it is Rust/Yew/WASM only), so Emacs integration lives here.
 
 ## P9 — Fish support in `source-pjm.sh` *(nice-to-have)*
 
